@@ -2,8 +2,8 @@
 
 A Java secondary-memory storage engine and CLI application for managing users, products, and shareable gift lists, built from scratch using custom binary file organization, **B+ Trees**, **Extensible Hashing**, and an **Inverted List TF-IDF search engine**. Includes an interactive web-based **Hex Visualizer** for inspecting binary record layouts.
 
-🔗 **Live Web Visualizer:** [Memória Secundária Fácil (Azure Static Web Apps)](https://victorious-moss-0e2e2e20f.3.azurestaticapps.net)  
-🎥 **Demo Videos:** [TF-IDF Search Engine (TP3)](https://youtu.be/Bi8rudtIer0) | [Interactive Hex Visualizer (TP4)](https://youtu.be/F7S091MbfNI)
+- **Live Web Visualizer:** [Memória Secundária Fácil (Azure Static Web Apps)](https://victorious-moss-0e2e2e20f.3.azurestaticapps.net)
+- **Demo Videos:** [TF-IDF Search Engine (TP3)](https://youtu.be/Bi8rudtIer0) | [Interactive Hex Visualizer (TP4)](https://youtu.be/F7S091MbfNI)
 
 ## Architecture & Data Structures
 
@@ -12,44 +12,41 @@ All data persistence is handled directly on disk via `RandomAccessFile` without 
 | Component | Implementation | Purpose |
 | :--- | :--- | :--- |
 | **Binary File Engine** | `Arquivo<T>` | Variable-length binary serialization, logical deletion tombstones (`*`), and a free-space linked list for record reuse. |
-| **Extensible Hashing** | `HashExtensivel<T>` | Direct index (`ID → File Offset`) and indirect indexes for user emails, product GTIN-13 codes, and shareable NanoID list codes. |
-| **B+ Tree** | `ArvoreBMais<T>` | Indirect name indexing and relational mapping for 1:N (`User → Lists`) and N:N (`List ↔ Product`) associations. |
+| **Extensible Hashing** | `HashExtensivel<T>` | Direct index (`ID -> File Offset`) and indirect indexes for user emails, product GTIN-13 codes, and shareable NanoID list codes. |
+| **B+ Tree** | `ArvoreBMais<T>` | Indirect name indexing and relational mapping for 1:N (`User -> Lists`) and N:N (`List <-> Product`) associations. |
 | **Inverted Index & TF-IDF** | `ListaInvertida` + `BuscadorProduto` | Full-text product search with Unicode accent normalization, Portuguese stopword filtering, and relevance ranking (`IDF = 1 + log10(N / df)`). |
 | **Security & IDs** | `HashUtil` + `NanoId` | SHA-256 password hashing and 10-character URL-friendly NanoID generation for sharing lists. |
 
 ## Interactive Web Hex Visualizer
 
 The standalone HTML/CSS/JS simulator (`index.html`) demonstrates binary storage concepts in the browser:
-* Simulates CRUD operations on product records.
-* Renders a live, color-coded **Hexadecimal Viewer** showing `Int32` IDs/GTINs, length-prefixed `UTF-8` strings, and `IEEE 754 Float32` prices.
+
+- Simulates CRUD operations on product records.
+- Renders a live, color-coded **Hexadecimal Viewer** showing `Int32` IDs/GTINs, length-prefixed `UTF-8` strings, and `IEEE 754 Float32` prices.
 
 ## Prerequisites
 
-* **Java Development Kit (JDK) 11+** (standard Java libraries only).
+- **Java Development Kit (JDK) 11+** (standard Java libraries only).
 
 ## How to Run
 
 1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/Diogo-P/indexed-file-storage-java.git](https://github.com/Diogo-P/indexed-file-storage-java.git)
-   cd indexed-file-storage-java
-   ```
+
+```bash
+git clone https://github.com/Diogo-P/indexed-file-storage-java.git
+cd indexed-file-storage-java
+```
 
 2. **Compile the Java application:**
-   ```bash
-   javac -d bin src/aeds3/*.java src/nanoid/*.java src/model/*.java src/Principal.java
-   ```
+
+```bash
+javac -d bin src/aeds3/*.java src/nanoid/*.java src/model/*.java src/Principal.java
+```
 
 3. **Run the CLI:**
-   ```bash
-   java -cp bin Principal
-   ```
-   *(The `dados/` directory and binary `.db` index files are created automatically on first run. Toggle debug mode `(M)` in the user menu to inspect live TF, IDF, and TF-IDF scores during product searches).*
 
-4. **Run the Web Visualizer locally (optional):**
-   Open `index.html` directly in any modern browser.
-````[cite: 4]
+```bash
+java -cp bin Principal
+```
 
-*(Dica opcional: nos arquivos `NanoId.java` e `NanoIdGen.java` existe um comentário no topo dizendo que foi traduzido com IA[cite: 4]. Se quiser deixar o código ainda mais limpo, vale remover essas 3 linhas de comentário).*
-
-Depois de aplicar isso no repositório, o seu trio de projetos principais no GitHub (`IA`, `tomasulo-algorithm-simulator` e `indexed-file-storage-java`) já estará pronto para fixar no perfil e ir para o currículo. Quer partir para a revisão final do PDF do currículo agora?
+> The `dados/` directory and binary `.db` index files are created automatically on
